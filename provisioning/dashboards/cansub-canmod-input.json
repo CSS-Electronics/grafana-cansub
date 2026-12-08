@@ -1,0 +1,149 @@
+{
+  "uid": "cansub-canmod-input",
+  "title": "CANsub - CANmod.input",
+  "editable": true,
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-1m",
+    "to": "now"
+  },
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Analog inputs",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog1",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog2",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Latest analog value",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog1",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "mV",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "area",
+        "colorMode": "value",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Digital input 1",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_1_IDE0_DIR0_RTR0_TP0_Digital1Act",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

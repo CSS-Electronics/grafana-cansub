@@ -1,0 +1,481 @@
+{
+  "uid": "cansub-cpu-check",
+  "title": "CANsub CPU check",
+  "editable": true,
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Series 1",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog1",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog2",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Series 2",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog3",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog4",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Series 3",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_3_IDE0_DIR0_RTR0_TP0_Analog5",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_3_IDE0_DIR0_RTR0_TP0_Analog6",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Series 4",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_3_IDE0_DIR0_RTR0_TP0_Analog7",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_3_IDE0_DIR0_RTR0_TP0_Analog8",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Series 5",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_1_IDE0_DIR0_RTR0_TP0_Digital1Act",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_1_IDE0_DIR0_RTR0_TP0_Digital2Act",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Series 6",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_1_IDE0_DIR0_RTR0_TP0_Digital3Act",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_1_IDE0_DIR0_RTR0_TP0_Digital4Act",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Series 7",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_5_IDE0_DIR0_RTR0_TP0_Pulse8Bit1",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_5_IDE0_DIR0_RTR0_TP0_Pulse8Bit2",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Series 8",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_5_IDE0_DIR0_RTR0_TP0_Pulse8Bit3",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        },
+        {
+          "refId": "B",
+          "signalKey": "CAN1_5_IDE0_DIR0_RTR0_TP0_Pulse8Bit4",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Latest Analog1",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_2_IDE0_DIR0_RTR0_TP0_Analog1",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Latest Analog5",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "cansub"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "CAN1_3_IDE0_DIR0_RTR0_TP0_Analog5",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "cansub"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"]
+        }
+      }
+    }
+  ]
+}

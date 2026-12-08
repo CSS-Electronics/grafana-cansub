@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "CANsub",
+  "id": "csselectronics-cansub-datasource",
+  "metrics": true,
+  "streaming": true,
+  "info": {
+    "description": "Stream decoded CAN signals live from CANsub devices",
+    "author": {
+      "name": "CSS Electronics",
+      "url": "https://www.csselectronics.com"
+    },
+    "keywords": ["datasource", "can", "can bus", "can fd", "cansub", "dbc", "streaming", "css electronics"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [
+      { "name": "GitHub", "url": "https://github.com/CSS-Electronics/grafana-cansub" },
+      { "name": "CANsub.4", "url": "https://www.csselectronics.com/products/can-bus-interface-usb-ethernet-cansub-4" },
+      { "name": "CANsub.2", "url": "https://www.csselectronics.com/products/can-fd-usb-interface-ethernet-cansub-2" },
+      { "name": "CANsub docs", "url": "https://canlogger.csselectronics.com/cansub-docs/cansub4/index.html" }
+    ],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "includes": [{ "type": "dashboard", "name": "CANsub signals", "path": "dashboards/cansub-signals.json" }],
+  "dependencies": {
+    "grafanaDependency": ">=12.4.0",
+    "plugins": []
+  }
+}

@@ -1,0 +1,14 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ECU
+
+BO_ 2 Analog: 8 ECU
+ SG_ Analog1 : 0|16@1+ (1,0) [0|65535] "mV" Vector__XXX
+ SG_ Analog2 : 16|16@1+ (1,0) [0|65535] "mV" Vector__XXX
+
+BO_ 2364539905 EEC1: 8 ECU
+ SG_ EngineSpeed : 24|16@1+ (0.125,0) [0|8031.875] "rpm" Vector__XXX
