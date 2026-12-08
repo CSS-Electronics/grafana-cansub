@@ -84,7 +84,7 @@
     "@csselectronics/can-types": "^0.2.0",
     "@csselectronics/rest-client": "^0.2.0",
     "@csselectronics/websocket-client": "^0.2.0",
-    "@emotion/css": "11.10.6",
+    "@emotion/css": "11.13.5",
     "@grafana/data": "13.2.4",
     "@grafana/runtime": "13.2.4",
     "@grafana/schema": "13.2.4",
