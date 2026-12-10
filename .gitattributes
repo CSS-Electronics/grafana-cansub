@@ -1,0 +1,6 @@
+# Normalise text to LF in the repository; Windows batch files need CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.svg text eol=lf

@@ -1,0 +1,9 @@
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    environment:
+      # Device for the provisioned data source, e.g. https://host.docker.internal:5000 for the
+      # simulator. The browser connects to it, so it must be reachable from the browser's PC.
+      CANSUB_URL: ${CANSUB_URL:-}

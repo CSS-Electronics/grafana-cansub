@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: CANsub
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards
+  # The template dashboard the plugin includes
+  - name: CANsub template
+    type: file
+    options:
+      path: /var/lib/grafana/plugins/csselectronics-cansub-datasource/dashboards

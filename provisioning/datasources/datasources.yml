@@ -1,0 +1,182 @@
+apiVersion: 1
+
+# A CANsub (or the CANsub simulator) with CANmod.input data on CAN1.
+# Set CANSUB_URL before starting Grafana, e.g. https://localhost:5000 for the simulator.
+datasources:
+  - name: CANsub
+    uid: cansub
+    type: csselectronics-cansub-datasource
+    isDefault: true
+    editable: true
+    jsonData:
+      deviceUrl: $CANSUB_URL
+      channels:
+        CAN1:
+          # Applied each time the plugin opens CAN1 (500 kbit/s, classical CAN).
+          phy:
+            nominalBitrate: 500000
+            dataBitrate: 500000
+            samplePoint: 87.5
+            listenOnly: false
+          dbcs:
+            - name: canmod-input.dbc
+              content: |
+                VERSION ""
+
+
+                NS_ :
+                    NS_DESC_
+                    CM_
+                    BA_DEF_
+                    BA_
+                    VAL_
+                    CAT_DEF_
+                    CAT_
+                    FILTER
+                    BA_DEF_DEF_
+                    EV_DATA_
+                    ENVVAR_DATA_
+                    SGTYPE_
+                    SGTYPE_VAL_
+                    BA_DEF_SGTYPE_
+                    BA_SGTYPE_
+                    SIG_TYPE_REF_
+                    VAL_TABLE_
+                    SIG_GROUP_
+                    SIG_VALTYPE_
+                    SIGTYPE_VALTYPE_
+                    BO_TX_BU_
+                    BA_DEF_REL_
+                    BA_REL_
+                    BA_DEF_DEF_REL_
+                    BU_SG_REL_
+                    BU_EV_REL_
+                    BU_BO_REL_
+                    SG_MUL_VAL_
+
+                BS_:
+
+                BU_:
+
+
+                BO_ 1 Digital1To8: 4 Vector__XXX
+                 SG_ Digital1Act : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital1Hgh : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital1Low : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital2Act : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital2Hgh : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital2Low : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital3Act : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital3Hgh : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital3Low : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital4Act : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital4Hgh : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital4Low : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital5Act : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital5Hgh : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital5Low : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital6Act : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital6Hgh : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital6Low : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital7Act : 24|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital7Hgh : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital7Low : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital8Act : 28|2@1+ (1,0) [0|3] "" Vector__XXX
+                 SG_ Digital8Hgh : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+                 SG_ Digital8Low : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+
+                BO_ 2 Analog1To4: 8 Vector__XXX
+                 SG_ Analog1 : 0|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog2 : 16|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog3 : 32|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog4 : 48|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+
+                BO_ 3 Analog5To8: 8 Vector__XXX
+                 SG_ Analog5 : 0|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog6 : 16|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog7 : 32|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog8 : 48|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+
+                BO_ 4 Analog1To8Fd: 16 Vector__XXX
+                 SG_ Analog1Fd : 0|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog2Fd : 16|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog3Fd : 32|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog4Fd : 48|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog5Fd : 64|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog6Fd : 80|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog7Fd : 96|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+                 SG_ Analog8Fd : 112|16@1+ (0.625,0) [0|10000] "mV" Vector__XXX
+
+                BO_ 5 Pulse8Bit1To8: 8 Vector__XXX
+                 SG_ Pulse8Bit1 : 0|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit2 : 8|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit3 : 16|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit4 : 24|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit5 : 32|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit6 : 40|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit7 : 48|8@1+ (1,-128) [-128|127] "" Vector__XXX
+                 SG_ Pulse8Bit8 : 56|8@1+ (1,-128) [-128|127] "" Vector__XXX
+
+                BO_ 6 Pulse16Bit1To4: 8 Vector__XXX
+                 SG_ Pulse16Bit1 : 0|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+                 SG_ Pulse16Bit2 : 16|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+                 SG_ Pulse16Bit3 : 32|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+                 SG_ Pulse16Bit4 : 48|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+
+                BO_ 7 Pulse16Bit5To8: 8 Vector__XXX
+                 SG_ Pulse16Bit5 : 0|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+                 SG_ Pulse16Bit6 : 16|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+                 SG_ Pulse16Bit7 : 32|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+                 SG_ Pulse16Bit8 : 48|16@1+ (1,-32768) [-32768|32767] "" Vector__XXX
+
+                BO_ 8 Pulse32Bit1To2: 8 Vector__XXX
+                 SG_ Pulse32Bit1 : 0|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32Bit2 : 32|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+
+                BO_ 9 Pulse32Bit3To4: 8 Vector__XXX
+                 SG_ Pulse32Bit3 : 0|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32Bit4 : 32|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+
+                BO_ 10 Pulse32Bit5To6: 8 Vector__XXX
+                 SG_ Pulse32Bit5 : 0|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32Bit6 : 32|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+
+                BO_ 11 Pulse32Bit7To8: 8 Vector__XXX
+                 SG_ Pulse32Bit7 : 0|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32Bit8 : 32|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+
+                BO_ 12 Pulse32Bit1To8Fd: 32 Vector__XXX
+                 SG_ Pulse32BitFd1 : 0|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd2 : 32|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd3 : 64|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd4 : 96|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd5 : 128|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd6 : 160|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd7 : 192|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+                 SG_ Pulse32BitFd8 : 224|32@1+ (1,-2147483648) [-2147483648|2147483647] "" Vector__XXX
+
+                BA_DEF_  "BusType" STRING ;
+                BA_DEF_  "ProtocolType" STRING ;
+                BA_DEF_ BO_  "CANFD_BRS" ENUM  "0","1";
+                BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+                BA_DEF_ BO_  "MessageIgnore" INT 0 1;
+                BA_DEF_ SG_  "SignalIgnore" INT 0 1;
+                BA_DEF_DEF_  "BusType" "";
+                BA_DEF_DEF_  "ProtocolType" "";
+                BA_DEF_DEF_  "CANFD_BRS" "0";
+                BA_DEF_DEF_  "VFrameFormat" "StandardCAN";
+                BA_DEF_DEF_  "MessageIgnore" 0;
+                BA_DEF_DEF_  "SignalIgnore" 0;
+                BA_ "BusType" "CAN";
+                BA_ "ProtocolType" "";
+                BA_ "VFrameFormat" BO_ 4 14;
+                BA_ "VFrameFormat" BO_ 12 14;
+
+                VAL_ 1 Digital1Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital2Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital3Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital4Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital5Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital6Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital7Act 0 "Unknown" 1 "Low" 2 "High" ;
+                VAL_ 1 Digital8Act 0 "Unknown" 1 "Low" 2 "High" ;

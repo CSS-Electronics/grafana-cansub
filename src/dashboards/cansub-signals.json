@@ -1,0 +1,147 @@
+{
+  "uid": "cansub-signals",
+  "title": "CANsub signals",
+  "description": "Pick a CANsub, channels, messages and signals: the panel shows the selected signals live.",
+  "editable": true,
+  "schemaVersion": 39,
+  "tags": ["cansub"],
+  "time": {
+    "from": "now-30s",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "templating": {
+    "list": [
+      {
+        "type": "datasource",
+        "name": "device",
+        "label": "CANsub",
+        "query": "csselectronics-cansub-datasource",
+        "regex": "",
+        "current": {},
+        "options": [],
+        "hide": 0,
+        "refresh": 1,
+        "description": "CANsub data sources: one per device"
+      },
+      {
+        "type": "query",
+        "name": "channel",
+        "label": "Channel",
+        "datasource": {
+          "type": "csselectronics-cansub-datasource",
+          "uid": "${device}"
+        },
+        "query": "channels()",
+        "definition": "channels()",
+        "multi": true,
+        "includeAll": true,
+        "refresh": 1,
+        "sort": 0,
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "options": [],
+        "hide": 0,
+        "description": "Channels with DBC files"
+      },
+      {
+        "type": "query",
+        "name": "message",
+        "label": "Message",
+        "datasource": {
+          "type": "csselectronics-cansub-datasource",
+          "uid": "${device}"
+        },
+        "query": "messages(${channel})",
+        "definition": "messages(${channel})",
+        "multi": true,
+        "includeAll": false,
+        "refresh": 2,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "hide": 0,
+        "description": "Messages decoded on the bus, updated every 5 s (the dashboard refresh)."
+      },
+      {
+        "type": "query",
+        "name": "signal",
+        "label": "Signal",
+        "datasource": {
+          "type": "csselectronics-cansub-datasource",
+          "uid": "${device}"
+        },
+        "query": "signals(${message})",
+        "definition": "signals(${message})",
+        "multi": true,
+        "includeAll": true,
+        "refresh": 2,
+        "sort": 0,
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "options": [],
+        "hide": 0,
+        "description": "Signals of the selected messages"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Signals",
+      "description": "The selected signals. The dropdowns pick up new messages at each dashboard refresh (every 5 s).",
+      "datasource": {
+        "type": "csselectronics-cansub-datasource",
+        "uid": "${device}"
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "signalKey": "$signal",
+          "datasource": {
+            "type": "csselectronics-cansub-datasource",
+            "uid": "${device}"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "auto",
+            "lineInterpolation": "stepAfter",
+            "pointSize": 5,
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "gradientMode": "opacity"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": ["lastNotNull", "min", "max"]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ]
+}
